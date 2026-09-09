@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LUNE — Celestial Fragrances</title>
+  <meta name="description" content="LUNE — celestial fragrances. Two scents born from the cosmos: Jupitor and Pluto. Eau de Parfum, 50 ml." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#1b2230" />
 
   <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
   <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
@@ -150,148 +155,295 @@
       }
     }
 
-    /* ── Gallery (products page) ── */
-    @keyframes galleryFade {
-      from { opacity: 0; }
-      to   { opacity: 1; }
-    }
-    .gallery-img {
-      height: 100%;
-      width: auto;
-      display: block;
-      animation: galleryFade 0.35s ease both;
-    }
-    .gallery-img-wrap {
-      flex: 1 1 0;
-      position: relative;
-      overflow: hidden;
-    }
-    @media (max-width: 900px) {
-      .gallery-img {
-        width: 100%;
-        height: auto;
-      }
-      .gallery-img-wrap {
-        flex: none;
-        height: auto;
-        overflow: visible;
-      }
+    /* ══════════════════════════════════
+       COLLECTION PAGE — daylight
+    ══════════════════════════════════ */
+
+    .collection-bg {
+      background: #f6f5f0;
+      color: #1d2530;
     }
 
-    /* ── Collection entrance animations ── */
-    @keyframes luxFadeUp {
-      from { opacity: 0; transform: translateY(36px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes luxFade {
-      from { opacity: 0; }
-      to   { opacity: 1; }
-    }
-    @keyframes glowDrift {
-      0%,100% { transform: scale(1)    translate(0,0);       opacity: 1;    }
-      38%     { transform: scale(1.1)  translate(2%,-2.5%);  opacity: 0.78; }
-      70%     { transform: scale(0.92) translate(-1.5%,1.8%);opacity: 0.88; }
-    }
-    .lux-fade-up   { animation: luxFadeUp 1.1s cubic-bezier(0.16,1,0.3,1) both; }
-    .lux-fade-up-2 { animation: luxFadeUp 1.1s cubic-bezier(0.16,1,0.3,1) 0.22s both; }
-    .lux-fade-up-3 { animation: luxFadeUp 1.1s cubic-bezier(0.16,1,0.3,1) 0.42s both; }
-    .lux-fade      { animation: luxFade  1.5s ease both; }
-    .glow-drift    { animation: glowDrift 16s ease-in-out infinite; }
+    /* Motion */
+    @keyframes luxFade { from { opacity: 0; } to { opacity: 1; } }
+    .lux-fade { animation: luxFade 1.4s ease both; }
 
-    /* ── Unified product card ── */
-    .product-section { padding: 5rem 2.5rem; }
-    .product-card-inner {
-      display: flex;
-      align-items: stretch;
+    .reveal .r {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 1s cubic-bezier(0.16,1,0.3,1),
+                  transform 1s cubic-bezier(0.16,1,0.3,1);
     }
-    .product-card-gallery {
-      flex: 0 0 auto;
-      width: fit-content;
-      min-width: 220px;
-      max-width: 54%;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      min-height: 500px;
-      align-self: stretch;
+    .reveal.is-in .r { opacity: 1; transform: none; }
+    .reveal .r2 { transition-delay: 0.12s; }
+    .reveal .r3 { transition-delay: 0.24s; }
+    .reveal .r4 { transition-delay: 0.36s; }
+
+    /* ── Header ── */
+    .col-header {
+      position: sticky; top: 0; z-index: 50;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      height: 62px; padding: 0 1.75rem;
+      background: rgba(252,252,250,0.72);
+      backdrop-filter: blur(24px) saturate(130%);
+      -webkit-backdrop-filter: blur(24px) saturate(130%);
+      border-bottom: 1px solid rgba(29,37,48,0.08);
     }
-    .product-card-info {
-      flex: 1 1 0;
-      padding: 2.5rem 2.25rem;
-      display: flex;
-      flex-direction: column;
+    .col-nav-btn {
+      justify-self: start;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.625rem; letter-spacing: 0.26em; text-transform: uppercase;
+      color: rgba(29,37,48,0.5);
+      background: none; border: none; cursor: pointer; font-family: inherit;
+      padding: 0.4rem 0; transition: color 0.3s;
     }
-    @media (max-width: 900px) {
-      .product-card-inner { flex-direction: column; }
-      .product-card-gallery { flex: none; width: 100%; max-width: 100%; min-height: 0; height: auto; }
+    .col-nav-btn:hover { color: #1d2530; }
+    .col-wordmark {
+      font-size: 0.8125rem; font-weight: 500;
+      letter-spacing: 0.42em; text-transform: uppercase;
+      color: rgba(29,37,48,0.85); padding-left: 0.42em;
+    }
+    .col-ig {
+      justify-self: end; display: inline-flex; align-items: center;
+      color: rgba(29,37,48,0.45); transition: color 0.3s;
+    }
+    .col-ig:hover { color: #1d2530; }
+
+    /* ── Hero — the sky, the light, the moss ── */
+    .col-hero {
+      position: relative; overflow: hidden;
+      padding: 7rem 2.5rem 6rem;
+      background:
+        radial-gradient(ellipse 58% 52% at 10% -6%,  rgba(255,222,229,0.9) 0%, transparent 62%),
+        radial-gradient(ellipse 74% 62% at 74% -8%,  rgba(163,206,242,0.95) 0%, transparent 70%),
+        radial-gradient(ellipse 70% 40% at 50% 112%, rgba(196,219,168,0.75) 0%, transparent 66%),
+        linear-gradient(180deg, #bfdaf1 0%, #dcebf8 38%, #f0f3ec 74%, #eaf1e2 100%);
+    }
+    .col-hero-inner { max-width: 1180px; margin: 0 auto; position: relative; z-index: 1; }
+    .col-eyebrow {
+      display: block; font-size: 0.625rem; letter-spacing: 0.42em;
+      text-transform: uppercase; color: rgba(29,37,48,0.45); margin-bottom: 1.15rem;
+    }
+    .col-title {
+      font-size: clamp(2.4rem, 7vw, 4.5rem); font-weight: 300;
+      letter-spacing: 0.05em; line-height: 1.02; color: #1d2530;
+    }
+    .col-lede {
+      margin-top: 1.4rem; max-width: 33rem;
+      font-size: 1rem; line-height: 1.85; color: rgba(29,37,48,0.62);
+    }
+    .col-jump {
+      display: flex; flex-wrap: wrap; gap: 0.75rem;
+      margin-top: 2.5rem;
+    }
+    .col-jump a {
+      display: inline-flex; align-items: baseline; gap: 0.6rem;
+      padding: 0.72rem 1.25rem; border-radius: 9999px;
+      background: rgba(255,255,255,0.62);
+      border: 1px solid rgba(29,37,48,0.1);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      font-size: 0.6875rem; letter-spacing: 0.24em; text-transform: uppercase;
+      color: rgba(29,37,48,0.8);
+      transition: background 0.35s, transform 0.35s cubic-bezier(0.16,1,0.3,1), border-color 0.35s;
+    }
+    .col-jump a:hover {
+      background: rgba(255,255,255,0.92);
+      border-color: rgba(29,37,48,0.2);
+      transform: translateY(-2px);
+    }
+    .col-jump em {
+      font-style: normal; font-size: 0.5625rem;
+      letter-spacing: 0.2em; color: rgba(29,37,48,0.38);
+    }
+
+    /* ── One section per scent ── */
+    .scent { padding: 7rem 2.5rem; scroll-margin-top: 62px; }
+    .scent-inner { max-width: 1180px; margin: 0 auto; }
+
+    .scent-head {
+      display: flex; align-items: center; gap: 1.25rem;
+      margin-bottom: 1.1rem;
+    }
+    .scent-num {
+      font-size: 0.6875rem; letter-spacing: 0.3em;
+      color: rgba(29,37,48,0.42);
+    }
+    .scent-rule { flex: 1 1 auto; height: 1px; background: rgba(29,37,48,0.14); }
+    .scent-sub {
+      font-size: 0.625rem; letter-spacing: 0.34em; text-transform: uppercase;
+      color: rgba(29,37,48,0.45);
+    }
+    .scent-name {
+      font-size: clamp(2.75rem, 9vw, 6.25rem); font-weight: 300;
+      letter-spacing: 0.09em; text-transform: uppercase;
+      line-height: 0.95; color: #1d2530;
+      margin-bottom: 3rem;
+    }
+
+    .scent-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1fr);
+      gap: 4rem; align-items: center;
+    }
+    .scent.is-reversed .scent-gallery { order: 2; }
+
+    /* Gallery */
+    .stage {
+      position: relative; aspect-ratio: 4 / 5;
+      border-radius: 1.6rem; overflow: hidden;
+      background: #fff;
+      box-shadow:
+        0 30px 70px rgba(29,37,48,0.12),
+        0 6px 18px rgba(29,37,48,0.06);
+    }
+    .stage img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+      opacity: 0; transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1);
+    }
+    .stage img.is-on { opacity: 1; }
+    .stage::after {
+      content: ''; position: absolute; inset: 0; border-radius: inherit;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.6);
+      pointer-events: none;
+    }
+    .stage-glow {
+      position: absolute; z-index: -1; inset: 8% 4% -6%;
+      border-radius: 50%; filter: blur(48px); opacity: 0.55;
+    }
+    .scent-gallery { position: relative; z-index: 0; }
+
+    .thumbs { display: flex; gap: 0.65rem; margin-top: 0.85rem; }
+    .thumb {
+      flex: 1 1 0; aspect-ratio: 1 / 1;
+      border-radius: 0.85rem; overflow: hidden; padding: 0;
+      background: #fff; cursor: pointer;
+      border: 1px solid rgba(29,37,48,0.1);
+      opacity: 0.62;
+      transition: opacity 0.4s ease, border-color 0.4s ease,
+                  transform 0.45s cubic-bezier(0.16,1,0.3,1), box-shadow 0.4s ease;
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .thumb:hover { opacity: 0.9; transform: translateY(-3px); }
+    .thumb.is-on {
+      opacity: 1; border-color: rgba(29,37,48,0.4);
+      box-shadow: 0 6px 18px rgba(29,37,48,0.1);
+    }
+    .thumb:focus-visible { outline: 2px solid rgba(29,37,48,0.45); outline-offset: 2px; }
+
+    /* Info */
+    .scent-edp {
+      font-size: 0.625rem; letter-spacing: 0.34em; text-transform: uppercase;
+      color: rgba(29,37,48,0.45); margin-bottom: 1.4rem;
+    }
+    .scent-desc {
+      font-size: 1.0625rem; line-height: 1.9;
+      color: rgba(29,37,48,0.72); margin-bottom: 2.75rem;
+      max-width: 32rem;
+    }
+    .notes-label {
+      display: block; font-size: 0.625rem; letter-spacing: 0.34em;
+      text-transform: uppercase; color: rgba(29,37,48,0.4);
+      margin-bottom: 0.35rem;
+    }
+    .note-row {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 1.5rem; padding: 0.95rem 0;
+      border-bottom: 1px solid rgba(29,37,48,0.1);
+    }
+    .note-row span:first-child {
+      flex: 0 0 auto; font-size: 0.625rem; letter-spacing: 0.26em;
+      text-transform: uppercase; color: rgba(29,37,48,0.42);
+    }
+    .note-row span:last-child {
+      text-align: right; font-size: 0.875rem; letter-spacing: 0.03em;
+      color: rgba(29,37,48,0.88);
+    }
+
+    .wa-cta {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.7rem;
+      margin-top: 2.5rem;
+      padding: 1.15rem 2rem; border-radius: 9999px;
+      font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
+      color: #14713a;
+      background: rgba(37,167,90,0.12);
+      border: 1.5px solid rgba(37,167,90,0.34);
+      transition: background 0.35s, border-color 0.35s, color 0.35s,
+                  transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s;
+    }
+    .wa-cta:hover {
+      background: rgba(37,167,90,0.2);
+      border-color: rgba(37,167,90,0.55);
+      color: #0f5c2e;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(37,167,90,0.16);
+    }
+
+    /* ── Footer ── */
+    .col-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+      padding: 3rem 2.5rem 3.5rem;
+      background: #eef1e9;
+      border-top: 1px solid rgba(29,37,48,0.09);
+      font-size: 0.625rem; letter-spacing: 0.24em; text-transform: uppercase;
+      color: rgba(29,37,48,0.42);
+    }
+    .col-footer a {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      color: rgba(29,37,48,0.55); letter-spacing: 0.08em; text-transform: none;
+      font-size: 0.8125rem; transition: color 0.3s;
+    }
+    .col-footer a:hover { color: #1d2530; }
+
+    /* ── Responsive ── */
+    @media (max-width: 980px) {
+      .scent-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .scent.is-reversed .scent-gallery { order: 0; }
+      .scent-desc { max-width: none; }
+      .stage { max-width: 460px; }
+      .thumbs { max-width: 460px; }
     }
     @media (max-width: 768px) {
-      .product-section { padding: 2.5rem 1.25rem; }
+      .col-hero { padding: 4rem 1.5rem 3.5rem; }
+      .scent { padding: 4rem 1.5rem; }
+      .scent-name { margin-bottom: 2rem; }
+      .col-footer { padding: 2.5rem 1.5rem 3rem; }
+    }
+    @media (max-width: 560px) {
+      .col-header { height: 56px; padding: 0 1.15rem; }
+      .col-hero { padding: 3rem 1.15rem 3rem; }
+      .col-lede { font-size: 0.9375rem; margin-top: 1.1rem; }
+      .col-jump { margin-top: 2rem; gap: 0.6rem; }
+      .col-jump a { flex: 1 1 auto; justify-content: center; padding: 0.8rem 1rem; }
+      .scent { padding: 3.25rem 1.15rem; }
+      .scent-head { gap: 0.9rem; margin-bottom: 0.9rem; }
+      .scent-name { margin-bottom: 1.75rem; letter-spacing: 0.06em; }
+      .scent-desc { font-size: 1rem; line-height: 1.85; margin-bottom: 2rem; }
+      .thumbs { gap: 0.5rem; margin-top: 0.65rem; }
+      .thumb { border-radius: 0.7rem; }
+      .wa-cta {
+        display: flex; width: 100%; margin-top: 2rem;
+        padding: 1.1rem 1.25rem; letter-spacing: 0.16em;
+      }
+      .col-footer { padding: 2.25rem 1.15rem 2.5rem; letter-spacing: 0.2em; }
+      .col-footer a { font-size: 0.75rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .lux-fade { animation: none; }
+      .reveal .r { opacity: 1; transform: none; transition: none; }
+      .stage img { transition: none; }
     }
 
     a { cursor: pointer; text-decoration: none; }
     button { font-family: inherit; }
     img { display: block; }
-
-    /* ── Soft daylight atmospheric background ── */
-    .collection-bg {
-      background:
-        radial-gradient(ellipse 105% 58% at 50% -5%,  rgba(217,227,232,0.72) 0%, transparent 62%),
-        radial-gradient(ellipse 58%  48% at 0%  35%,  rgba(215,223,209,0.55) 0%, transparent 55%),
-        radial-gradient(ellipse 52%  42% at 100% 58%, rgba(207,214,207,0.48) 0%, transparent 56%),
-        radial-gradient(ellipse 80%  42% at 50%  108%, rgba(232,236,232,0.52) 0%, transparent 60%),
-        radial-gradient(ellipse 90%  90% at 50%  50%,  rgba(243,239,231,0.28) 0%, transparent 72%),
-        linear-gradient(158deg, #f0ede8 0%, #eaece7 22%, #edebe7 45%, #e9ecec 70%, #edeae7 100%);
-      background-attachment: fixed;
-    }
-
-    /* ── Warm milky glass card ── */
-    .premium-glass {
-      background: rgba(255,255,255,0.6);
-      backdrop-filter: blur(28px) saturate(108%);
-      -webkit-backdrop-filter: blur(28px) saturate(108%);
-      border: 1px solid rgba(31,37,45,0.065);
-      border-radius: 2rem;
-      box-shadow:
-        0 20px 60px rgba(31,37,45,0.08),
-        0 4px 16px rgba(31,37,45,0.05),
-        inset 0 1px 0 rgba(255,255,255,0.92);
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.55s cubic-bezier(0.16,1,0.3,1),
-                  box-shadow 0.55s cubic-bezier(0.16,1,0.3,1);
-    }
-    .premium-glass:hover {
-      transform: translateY(-5px);
-      box-shadow:
-        0 30px 75px rgba(31,37,45,0.11),
-        0 6px 20px rgba(31,37,45,0.06),
-        inset 0 1px 0 rgba(255,255,255,0.96);
-    }
-    .premium-glass::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 12%; right: 12%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.92), transparent);
-      pointer-events: none;
-    }
-    .premium-glass::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: linear-gradient(148deg, rgba(255,255,255,0.28) 0%, transparent 40%);
-      pointer-events: none;
-    }
   </style>
 </head>
 <body>
 <div id="root"></div>
 
 <script type="text/babel">
-const { useState, useEffect } = React;
+const { useState, useEffect, useRef } = React;
 
 /* ── Perfume data ── */
 const perfumes = [
@@ -300,26 +452,30 @@ const perfumes = [
     name: 'JUPITOR',
     subtitle: 'Celestial Warmth',
     edp: 'Eau de Parfum · 50 ml',
-    description: 'A solar warmth born from the largest of planets. Bergamot opens into jasmine petals, settling gently on aged sandalwood and warm amber.',
+    description: 'A solar warmth born from the largest of planets. Cardamom and pink pepper flare on the skin, cool into aromatic herbs and oakmoss, then settle on amber, cedarwood and smoked wood.',
     notes: [
       { label: 'Top',    value: 'Cardamom · Pink Pepper' },
       { label: 'Heart',  value: 'Aromatic Herbs · Oakmoss' },
       { label: 'Base',   value: 'Amber · Cedarwood · Smoked Wood' },
     ],
-    images: ['jupitor/stone.png', 'jupitor/grass.png'],
+    bg: 'radial-gradient(ellipse 58% 46% at 8% 2%, rgba(255,236,206,0.95) 0%, transparent 62%), radial-gradient(ellipse 62% 52% at 98% 74%, rgba(214,231,199,0.72) 0%, transparent 62%), linear-gradient(172deg, #fbf6ec 0%, #f7f4ea 46%, #f2f3e8 100%)',
+    glow: 'radial-gradient(circle, rgba(247,196,120,0.85) 0%, rgba(247,196,120,0) 70%)',
+    images: ['jupitor/stone.png', 'jupitor/flower.png', 'jupitor/grass.png', 'jupitor/sky.png'],
   },
   {
     id: 'pluto',
     name: 'PLUTO',
     subtitle: 'Cold Mystery',
     edp: 'Eau de Parfum · 50 ml',
-    description: 'A cold mystery from the edge of the cosmos. Black pepper and iris cut through the dark, grounded by deep vetiver and white musk.',
+    description: 'A cold mystery from the edge of the cosmos. Bergamot and sea salt open sharp and bright, lavender and green spice hold the middle, and cedarwood, aldehydes and musk linger long after.',
     notes: [
       { label: 'Top',    value: 'Bergamot · Sea Salt · Citrus' },
       { label: 'Heart',  value: 'Lavender · Green Herbs · Spice' },
       { label: 'Base',   value: 'Cedarwood · Aldehydes · Musk' },
     ],
-    images: ['pluto/sky.png', 'pluto/flower.png'],
+    bg: 'radial-gradient(ellipse 58% 46% at 92% 2%, rgba(206,231,250,0.95) 0%, transparent 62%), radial-gradient(ellipse 60% 50% at 4% 78%, rgba(224,235,244,0.8) 0%, transparent 62%), linear-gradient(172deg, #f1f7fc 0%, #eef4f9 46%, #edf2f2 100%)',
+    glow: 'radial-gradient(circle, rgba(140,192,238,0.85) 0%, rgba(140,192,238,0) 70%)',
+    images: ['pluto/sky.png', 'pluto/stone.png', 'pluto/flower.png', 'pluto/grass.png'],
   },
 ];
 
@@ -407,143 +563,109 @@ function ScrollIndicator({ onClick }) {
   );
 }
 
-/* ── Product section ── */
-function ProductSection({ perfume, isLast, index }) {
+/* ── Reveal on scroll ── */
+function useReveal() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (!('IntersectionObserver' in window)) { el.classList.add('is-in'); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { el.classList.add('is-in'); io.disconnect(); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return ref;
+}
+
+/* ── One section per scent ── */
+function ProductSection({ perfume, index }) {
   const [active, setActive] = useState(0);
-
-  const goTo = (i) => setActive(i);
-
+  const sectionRef = useReveal();
+  const reversed = index % 2 === 1;
   const num = String(index + 1).padStart(2, '0');
-  const glowColor = index === 0
-    ? 'rgba(210,182,128,0.55)'
-    : 'rgba(178,198,182,0.48)';
+  const waHref = `https://wa.me/918111811709?text=${encodeURIComponent(`Hey! I'm interested in buying ${perfume.name} by LUNE. Can you help me place an order?`)}`;
+
+  const onStageKey = (e) => {
+    const n = perfume.images.length;
+    if (e.key === 'ArrowRight') { e.preventDefault(); setActive((a) => (a + 1) % n); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); setActive((a) => (a - 1 + n) % n); }
+  };
 
   return (
-    <section className="product-section lux-fade-up" style={{
-      borderBottom: isLast ? 'none' : '1px solid rgba(31,37,45,0.07)',
-    }}>
-      <div style={{ maxWidth: '1040px', margin: '0 auto' }}>
+    <section
+      ref={sectionRef}
+      id={perfume.id}
+      className={`scent reveal${reversed ? ' is-reversed' : ''}`}
+      style={{ background: perfume.bg }}
+      aria-labelledby={`${perfume.id}-name`}
+    >
+      <div className="scent-inner">
 
-        {/* Editorial header */}
-        <div className="lux-fade" style={{ marginBottom: '2rem' }}>
-          <span style={{
-            display: 'block',
-            fontSize: '0.4375rem', letterSpacing: '0.45em', textTransform: 'uppercase',
-            color: 'rgba(31,37,45,0.28)', marginBottom: '0.7rem',
-          }}>— {num} —</span>
-          <h2 style={{
-            fontSize: 'clamp(3.2rem, 7.5vw, 5.5rem)',
-            fontWeight: 300, letterSpacing: '0.1em', textTransform: 'uppercase',
-            color: '#1f252d', lineHeight: 0.88,
-          }}>{perfume.name}</h2>
+        <div className="scent-head r">
+          <span className="scent-num">{num}</span>
+          <span className="scent-rule" />
+          <span className="scent-sub">{perfume.subtitle}</span>
         </div>
 
-        {/* Single unified card */}
-        <div className="premium-glass product-card-inner lux-fade-up-2">
+        <h2 className="scent-name r" id={`${perfume.id}-name`}>{perfume.name}</h2>
 
-          {/* Gallery side */}
-          <div className="product-card-gallery">
-
-            {/* Image — width auto so gallery column hugs the image */}
-            <div className="gallery-img-wrap">
-              <img
-                key={active}
-                src={perfume.images[active]}
-                alt={`${perfume.name} — ${active + 1}`}
-                className="gallery-img"
-              />
-            </div>
-
-            {/* Indicators — overlaid at bottom of gallery */}
-            <div style={{
-              position: 'absolute', bottom: '1rem', left: 0, right: 0, zIndex: 3,
-              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem',
-            }}>
-              {perfume.images.map((_, i) => (
-                <button key={i} onClick={() => goTo(i)} aria-label={`Image ${i + 1}`} style={{
-                  width: i === active ? '28px' : '7px', height: '3px',
-                  borderRadius: '9999px',
-                  background: i === active ? 'rgba(31,37,45,0.72)' : 'rgba(31,37,45,0.22)',
-                  border: 'none', cursor: 'pointer', padding: 0,
-                  transition: 'all 0.5s cubic-bezier(0.16,1,0.3,1)',
-                }} />
-              ))}
-            </div>
-          </div>
-
-          {/* Info side */}
-          <div className="product-card-info">
-
-            <p style={{
-              fontSize: '0.4375rem', textTransform: 'uppercase', letterSpacing: '0.40em',
-              color: 'rgba(31,37,45,0.38)', marginBottom: '0.4rem',
-            }}>{perfume.edp}</p>
-
-            <p style={{
-              fontSize: '0.6875rem', letterSpacing: '0.28em', textTransform: 'uppercase',
-              color: 'rgba(31,37,45,0.5)', marginBottom: '2rem', fontWeight: 400,
-            }}>{perfume.subtitle}</p>
-
-            <p style={{
-              fontSize: '0.9375rem', lineHeight: 1.9,
-              color: 'rgba(31,37,45,0.6)', marginBottom: '2.75rem',
-              letterSpacing: '0.01em',
-            }}>{perfume.description}</p>
-
-            <div style={{ marginBottom: '2.75rem' }}>
-              {perfume.notes.map((n, i) => (
-                <div key={n.label} style={{
-                  display: 'flex', justifyContent: 'space-between', alignItems: 'baseline',
-                  padding: '0.8rem 0',
-                  borderBottom: i < perfume.notes.length - 1 ? '1px solid rgba(31,37,45,0.07)' : 'none',
-                }}>
-                  <span style={{
-                    fontSize: '0.4375rem', textTransform: 'uppercase',
-                    letterSpacing: '0.34em', color: 'rgba(31,37,45,0.32)',
-                  }}>{n.label}</span>
-                  <span style={{
-                    fontSize: '0.75rem', letterSpacing: '0.14em',
-                    color: 'rgba(31,37,45,0.75)',
-                  }}>{n.value}</span>
-                </div>
-              ))}
-            </div>
-
-            <a href={`https://wa.me/918111811709?text=${encodeURIComponent(`Hey! I'm interested in buying ${perfume.name} by LUNE. Can you help me place an order?`)}`}
-              target="_blank" rel="noopener noreferrer"
-              style={{
-                display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                width: '100%',
-                padding: '1.1rem 1.5rem', borderRadius: '9999px',
-                fontSize: '0.6875rem', fontWeight: 500, letterSpacing: '0.2em',
-                textTransform: 'uppercase',
-                color: 'rgba(18,110,50,0.95)',
-                background: 'rgba(26,158,74,0.13)',
-                border: '1.5px solid rgba(26,158,74,0.32)',
-                backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)',
-                textDecoration: 'none',
-                transition: 'background 0.35s, border-color 0.35s, color 0.35s, transform 0.35s',
-                marginTop: 'auto',
-              }}
-              onMouseEnter={e => {
-                e.currentTarget.style.background = 'rgba(26,158,74,0.22)';
-                e.currentTarget.style.borderColor = 'rgba(26,158,74,0.5)';
-                e.currentTarget.style.color = 'rgba(14,90,40,1)';
-                e.currentTarget.style.transform = 'translateY(-3px)';
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.background = 'rgba(26,158,74,0.13)';
-                e.currentTarget.style.borderColor = 'rgba(26,158,74,0.32)';
-                e.currentTarget.style.color = 'rgba(18,110,50,0.95)';
-                e.currentTarget.style.transform = 'translateY(0)';
-              }}
+        <div className="scent-grid">
+          <div className="scent-gallery r r2">
+            <div className="stage-glow" style={{ background: perfume.glow }} aria-hidden="true" />
+            <div
+              className="stage" tabIndex={0} role="group"
+              aria-label={`${perfume.name} photographs`} onKeyDown={onStageKey}
             >
-              <IconWhatsApp size={18} />
-              <span>Order via WhatsApp</span>
-            </a>
+              {perfume.images.map((src, i) => (
+                <img
+                  key={src}
+                  src={src}
+                  alt={`${perfume.name} eau de parfum — view ${i + 1}`}
+                  className={i === active ? 'is-on' : ''}
+                  loading={index === 0 && i === 0 ? 'eager' : 'lazy'}
+                  draggable="false"
+                />
+              ))}
+            </div>
+            <div className="thumbs">
+              {perfume.images.map((src, i) => (
+                <button
+                  key={src}
+                  type="button"
+                  className={`thumb${i === active ? ' is-on' : ''}`}
+                  onClick={() => setActive(i)}
+                  aria-label={`${perfume.name} view ${i + 1}`}
+                  aria-current={i === active}
+                >
+                  <img src={src} alt="" loading="lazy" />
+                </button>
+              ))}
+            </div>
+          </div>
 
+          <div className="scent-info r r3">
+            <p className="scent-edp">{perfume.edp}</p>
+            <p className="scent-desc">{perfume.description}</p>
+
+            <span className="notes-label">The Notes</span>
+            {perfume.notes.map((n) => (
+              <div key={n.label} className="note-row">
+                <span>{n.label}</span>
+                <span>{n.value}</span>
+              </div>
+            ))}
+
+            <a className="wa-cta" href={waHref} target="_blank" rel="noopener noreferrer">
+              <IconWhatsApp size={16} />
+              <span>Order {perfume.name}</span>
+            </a>
           </div>
         </div>
+
       </div>
     </section>
   );
@@ -657,106 +779,73 @@ function HomePage({ navigate }) {
    PRODUCTS PAGE
 ══════════════════════════════════ */
 function ProductsPage({ navigate }) {
-  useEffect(() => { window.scrollTo(0, 0); }, []);
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    const target = id && document.getElementById(id);
+    if (target) target.scrollIntoView({ block: 'start' });
+    else window.scrollTo(0, 0);
+  }, []);
+
+  const jumpTo = (e, id) => {
+    e.preventDefault();
+    const target = document.getElementById(id);
+    if (!target) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    history.replaceState({}, '', '#' + id);
+  };
 
   return (
     <div className="collection-bg" style={{ minHeight: '100vh', overflowX: 'hidden', fontFamily: '"Helvetica Regular", "Helvetica Neue", Helvetica, Arial, sans-serif' }}>
 
-      {/* Paper-grain texture */}
-      <div style={{
-        position: 'fixed', inset: 0, zIndex: 0, pointerEvents: 'none',
-        backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E")`,
-        backgroundRepeat: 'repeat', backgroundSize: '240px 240px',
-        mixBlendMode: 'multiply',
-      }} />
+      {/* Header */}
+      <header className="col-header">
+        <button className="col-nav-btn" onClick={() => navigate('/')}>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+          Back
+        </button>
+        <span className="col-wordmark">LUNE</span>
+        <a className="col-ig" href="https://www.instagram.com/lune_perfumes_/" target="_blank" rel="noopener noreferrer" aria-label="LUNE on Instagram">
+          <IconInstagram size={15} />
+        </a>
+      </header>
 
-      {/* Content */}
-      <div style={{ position: 'relative', zIndex: 1 }}>
-
-        {/* Header — warm cream glass nav */}
-        <header style={{
-          position: 'sticky', top: 0, zIndex: 50,
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          padding: '0 2.5rem', height: '58px',
-          background: 'rgba(243,239,231,0.82)',
-          backdropFilter: 'blur(28px) saturate(108%)',
-          WebkitBackdropFilter: 'blur(28px) saturate(108%)',
-          borderBottom: '1px solid rgba(31,37,45,0.07)',
-        }}>
-          <button onClick={() => navigate('/')} style={{
-            fontSize: '0.4375rem', textTransform: 'uppercase', letterSpacing: '0.30em',
-            color: 'rgba(31,37,45,0.38)',
-            background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit',
-            transition: 'color 0.35s', display: 'flex', alignItems: 'center', gap: '0.45rem',
-          }}
-            onMouseEnter={e => e.currentTarget.style.color='rgba(31,37,45,0.82)'}
-            onMouseLeave={e => e.currentTarget.style.color='rgba(31,37,45,0.38)'}
-          >
-            ← Back
-          </button>
-          <span style={{
-            fontSize: '0.6875rem', fontWeight: 400, letterSpacing: '0.40em',
-            textTransform: 'uppercase', color: 'rgba(31,37,45,0.65)',
-          }}>LUNE</span>
-          <div style={{ width: '60px' }} />
-        </header>
-
-        {/* Intro — soft editorial breathing room */}
-        <div className="lux-fade" style={{
-          padding: '7vh 2.5rem 5vh',
-          maxWidth: '1040px', margin: '0 auto',
-        }}>
-          <span style={{
-            display: 'block',
-            fontSize: '0.4375rem', letterSpacing: '0.44em', textTransform: 'uppercase',
-            color: 'rgba(31,37,45,0.28)', marginBottom: '1rem',
-          }}>
-            Celestial Fragrances · 2026
-          </span>
-          <h1 style={{
-            fontSize: 'clamp(2rem, 5vw, 3rem)',
-            fontWeight: 300, letterSpacing: '0.07em',
-            color: 'rgba(31,37,45,0.82)', lineHeight: 1.15,
-          }}>
-            The Collection
-          </h1>
-          <div style={{
-            width: '2.5rem', height: '1px',
-            background: 'rgba(31,37,45,0.12)',
-            marginTop: '1.75rem',
-          }} />
+      {/* Hero */}
+      <div className="col-hero">
+        <div className="col-hero-inner lux-fade">
+          <span className="col-eyebrow">Celestial Fragrances · {new Date().getFullYear()}</span>
+          <h1 className="col-title">The Collection</h1>
+          <p className="col-lede">
+            Two scents born from the cosmos. One solar and warm, one cold and clear —
+            made in small batches, ordered directly from us.
+          </p>
+          <nav className="col-jump" aria-label="Jump to a fragrance">
+            {perfumes.map((p, i) => (
+              <a key={p.id} href={`#${p.id}`} onClick={(e) => jumpTo(e, p.id)}>
+                <em>{String(i + 1).padStart(2, '0')}</em>
+                {p.name}
+              </a>
+            ))}
+          </nav>
         </div>
-
-        {/* Products */}
-        {perfumes.map((p, i) => (
-          <ProductSection key={p.id} perfume={p} isLast={i === perfumes.length - 1} index={i} />
-        ))}
-
-        {/* Footer */}
-        <footer style={{
-          padding: '3rem 2.5rem',
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          borderTop: '1px solid rgba(31,37,45,0.07)',
-        }}>
-          <p style={{
-            fontSize: '0.4375rem', textTransform: 'uppercase',
-            letterSpacing: '0.24em', color: 'rgba(31,37,45,0.28)',
-          }}>© {new Date().getFullYear()} LUNE</p>
-          <a href="https://www.instagram.com/lune_perfumes_/" target="_blank" rel="noopener noreferrer"
-            style={{
-              display: 'flex', alignItems: 'center', gap: '0.45rem',
-              fontSize: '0.5625rem', letterSpacing: '0.1em',
-              color: 'rgba(31,37,45,0.35)', transition: 'color 0.35s',
-            }}
-            onMouseEnter={e => e.currentTarget.style.color='rgba(31,37,45,0.75)'}
-            onMouseLeave={e => e.currentTarget.style.color='rgba(31,37,45,0.35)'}
-          >
-            <IconInstagram size={12} />
-            @lune_perfumes_
-          </a>
-        </footer>
-
       </div>
+
+      {/* A section per scent */}
+      {perfumes.map((p, i) => (
+        <ProductSection key={p.id} perfume={p} index={i} />
+      ))}
+
+      {/* Footer */}
+      <footer className="col-footer">
+        <p>© {new Date().getFullYear()} LUNE</p>
+        <a href="https://www.instagram.com/lune_perfumes_/" target="_blank" rel="noopener noreferrer">
+          <IconInstagram size={14} />
+          @lune_perfumes_
+        </a>
+      </footer>
+
     </div>
   );
 }
@@ -764,8 +853,10 @@ function ProductsPage({ navigate }) {
 /* ══════════════════════════════════
    ROUTER
 ══════════════════════════════════ */
+const PRODUCT_HASHES = ['#products'].concat(perfumes.map((p) => '#' + p.id));
+
 function App() {
-  const getView = () => window.location.hash === '#products' ? 'products' : 'home';
+  const getView = () => PRODUCT_HASHES.indexOf(window.location.hash) > -1 ? 'products' : 'home';
   const [view, setView] = useState(getView);
 
   const navigate = (path) => {
@@ -778,8 +869,13 @@ function App() {
 
   useEffect(() => {
     const onPop = () => { window.scrollTo(0, 0); setView(getView()); };
+    const onHash = () => setView(getView());
     window.addEventListener('popstate', onPop);
-    return () => window.removeEventListener('popstate', onPop);
+    window.addEventListener('hashchange', onHash);
+    return () => {
+      window.removeEventListener('popstate', onPop);
+      window.removeEventListener('hashchange', onHash);
+    };
   }, []);
 
   return view === 'products'
