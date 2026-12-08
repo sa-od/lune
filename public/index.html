@@ -71,8 +71,9 @@
     @media (max-width: 768px) {
       .bg-video-el {
         height: 89vh;
-        width: max(100vw, calc(89vh * 1924 / 1076));
+        width: 100vw;
         top: 55.5vh;
+        object-position: center 60%;
       }
     }
 
@@ -684,11 +685,20 @@ function HomePage({ navigate }) {
   }, []);
   const scrollToContent = () => window.scrollTo({ top: window.innerHeight, behavior: 'smooth' });
 
+  // Portrait video on phones, landscape on desktop (same breakpoint as the CSS)
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 768px)').matches);
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 768px)');
+    const fn = e => setIsMobile(e.matches);
+    mq.addEventListener('change', fn);
+    return () => mq.removeEventListener('change', fn);
+  }, []);
+
   return (
     <main style={{ position: 'relative', width: '100%', overflowX: 'hidden', fontFamily: '"Helvetica Regular", "Helvetica Neue", Helvetica, Arial, sans-serif' }}>
       {/* Fixed video background */}
       <div style={{ position: 'fixed', inset: 0, zIndex: 0, overflow: 'hidden', pointerEvents: 'none', background: 'linear-gradient(to bottom, #B8D4E6 0%, #000 13%, #000 87%, #4E7A2A 100%)' }}>
-        <video poster="background.png" src="palindrome.mp4" className="bg-video-el" autoPlay loop muted playsInline preload="auto" />
+        <video key={isMobile ? 'mobile' : 'desktop'} poster={isMobile ? 'hero-mobile-poster.jpg' : 'background.png'} src={isMobile ? 'hero-mobile.mp4' : 'palindrome.mp4'} className="bg-video-el" autoPlay loop muted playsInline preload="auto" />
       </div>
 
       {/* Dark overlay */}
