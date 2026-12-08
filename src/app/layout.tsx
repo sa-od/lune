@@ -2,9 +2,6 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, Raleway } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import LenisProvider from "@/components/layout/LenisProvider";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
 import { SITE } from "@/lib/constants";
 import "./globals.css";
 
@@ -48,11 +45,7 @@ export default function RootLayout({
       className={`${cormorant.variable} ${raleway.variable} h-full`}
     >
       <body className="min-h-full flex flex-col">
-        <LenisProvider>
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </LenisProvider>
+        {children}
         <Analytics />
         <SpeedInsights />
       </body>
