@@ -22,7 +22,7 @@ export const scents = [
   {
     id: "pluto",
     name: "Pluto",
-    smell: "Fresh and clean, like new soap, with something of its own.",
+    smell: "Fresh and clean, like a sea breeze, with something of its own.",
     top: ["Bergamot", "Sea salt", "Citrus"],
     heart: ["Lavender", "Green herbs", "Spice"],
     base: ["Cedarwood", "Aldehydes", "Musk"],

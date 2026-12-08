@@ -24,7 +24,7 @@ Helvetica Neue, Helvetica, Arial, as on the home page. Headings are regular weig
 - Photos: 4:5, 14px corners, soft downward shadow in the perfume's colour. Three each. Jupitor: `sunset`, `spices`, `ember`. Pluto: `shore`, `citrus`, `splash`. Something real overlaps each bottle's base. Prompts in `IMAGE_PROMPTS.md`.
 - Motion: bottle photos open once on load; photo changes cross-fade.
 - Note drawings (`NoteArt.tsx`): 48px box (40px on phones), 1.6 stroke in the note's colour with a 20% fill.
-- Atmosphere: drifting smoke behind Jupitor (paused off screen, still for reduced motion), a drifting sea breeze behind Pluto. No soap bubbles.
+- Atmosphere: drifting smoke behind Jupitor (paused off screen, still for reduced motion), a drifting sea breeze behind Pluto.
 
 ## Content rules
 

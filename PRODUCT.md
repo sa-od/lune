@@ -27,7 +27,7 @@ Orders happen in chat, not on the site. Delivery is within Kerala only.
 - No cart, checkout or contact form.
 - Both perfumes are Eau de Parfum, 50 ml.
 - Jupitor: warm and strong. Top: cardamom, pink pepper. Heart: aromatic herbs, oakmoss. Base: amber, cedarwood, smoked wood.
-- Pluto: fresh and clean, like new soap, with something of its own. Top: bergamot, sea salt, citrus. Heart: lavender, green herbs, spice. Base: cedarwood, aldehydes, musk.
+- Pluto: fresh and clean, like a sea breeze, with something of its own. Top: bergamot, sea salt, citrus. Heart: lavender, green herbs, spice. Base: cedarwood, aldehydes, musk.
 - Do not name the other brands' perfumes that inspired these.
 
 ## Brand Commitments
