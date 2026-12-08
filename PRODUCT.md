@@ -37,7 +37,7 @@ Orders happen in chat, not on the site. Delivery is within Kerala only.
 
 ## Evidence on Hand
 
-- Product photos: `public/jupitor/`, `public/pluto/` (four each).
+- Product photos: `public/jupitor/`, `public/pluto/` (three each, generated with ChatGPT from the real bottle photos).
 - Hero videos: `public/palindrome.mp4` (desktop), `public/hero-mobile.mp4` (phone).
-- Known flaw: the bottle label in all eight product photos reads "EDU DE PERFUME".
+- Known flaw: the raw bottle photos in `~/Documents/Lune/` read "EDU DE PERFUME". Site photos are corrected.
 - No reviews, testimonials, awards or sales figures. Do not invent any.

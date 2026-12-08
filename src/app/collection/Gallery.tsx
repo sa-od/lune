@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { photos } from "./scents";
 import styles from "./collection.module.css";
 
-export default function Gallery({ id, name }: { id: string; name: string }) {
+type Photo = { readonly file: string; readonly label: string };
+
+export default function Gallery({ id, name, photos }: { id: string; name: string; photos: readonly Photo[] }) {
   const [active, setActive] = useState(0);
 
   return (
@@ -14,7 +15,7 @@ export default function Gallery({ id, name }: { id: string; name: string }) {
         {photos.map((photo, i) => (
           <Image
             key={photo.file}
-            src={`/${id}/${photo.file}.png`}
+            src={`/${id}/${photo.file}.jpg`}
             alt={i === active ? `${name} bottle ${photo.label}` : ""}
             fill
             sizes="(max-width: 700px) 48vw, 440px"
@@ -32,7 +33,7 @@ export default function Gallery({ id, name }: { id: string; name: string }) {
             aria-label={`Show ${name} ${photo.label}`}
             aria-pressed={i === active}
           >
-            <Image src={`/${id}/${photo.file}.png`} alt="" fill sizes="64px" />
+            <Image src={`/${id}/${photo.file}.jpg`} alt="" fill sizes="64px" />
           </button>
         ))}
       </div>

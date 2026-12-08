@@ -13,6 +13,11 @@ export const scents = [
     top: ["Cardamom", "Pink pepper"],
     heart: ["Aromatic herbs", "Oakmoss"],
     base: ["Amber", "Cedarwood", "Smoked wood"],
+    photos: [
+      { file: "sunset", label: "at sunset on cedar" },
+      { file: "spices", label: "with its spices, amber and moss" },
+      { file: "ember", label: "among embers and smoke" },
+    ],
   },
   {
     id: "pluto",
@@ -21,12 +26,10 @@ export const scents = [
     top: ["Bergamot", "Sea salt", "Citrus"],
     heart: ["Lavender", "Green herbs", "Spice"],
     base: ["Cedarwood", "Aldehydes", "Musk"],
+    photos: [
+      { file: "shore", label: "on the shore" },
+      { file: "citrus", label: "with citrus, lavender and sea salt" },
+      { file: "splash", label: "in clear water" },
+    ],
   },
-] as const;
-
-export const photos = [
-  { file: "grass", label: "on moss" },
-  { file: "stone", label: "beside a crystal" },
-  { file: "flower", label: "with flowers" },
-  { file: "sky", label: "against the sky" },
 ] as const;

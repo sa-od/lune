@@ -37,7 +37,7 @@ export default function CollectionPage() {
           <div className={styles.pair}>
             {scents.map((s) => (
               <article key={s.id} id={s.id} className={`${styles.scent} ${styles[s.id]}`}>
-                <Gallery id={s.id} name={s.name} />
+                <Gallery id={s.id} name={s.name} photos={s.photos} />
                 <h2 className={styles.name}>{s.name}</h2>
                 <p className={styles.smell}>{s.smell}</p>
                 <div className={styles.actions}>
