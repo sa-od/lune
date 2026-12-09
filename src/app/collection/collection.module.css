@@ -140,9 +140,10 @@
   color: var(--tone);
 }
 .layer { padding-top: 1.5rem; font-size: 0.6875rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft); }
-.table td { padding: 0.5rem 0.25rem 0; vertical-align: top; font-size: 0.9375rem; line-height: 1.4; }
-.table td span { display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.3rem 0; }
-.table td svg { flex: none; width: 26px; height: 26px; }
+.table td { padding: 0.75rem 0.25rem 0; vertical-align: top; font-size: 0.75rem; line-height: 1.3; color: var(--ink-soft); }
+/* The drawing leads; the name is a small caption under it. */
+.table td span { display: inline-flex; flex-direction: column; align-items: center; gap: 0.3rem; width: 4.6rem; margin: 0 0.05rem 0.8rem; text-wrap: balance; }
+.table td svg { flex: none; width: 46px; height: 46px; }
 
 /* ── What each one feels like ── */
 .atmosphere { position: relative; isolation: isolate; max-width: 720px; margin: 2rem auto 0; }
@@ -271,6 +272,7 @@
   .actions { flex-direction: row; justify-content: center; }
   .meadow .actions { max-width: none; }
   .smell { font-size: 1rem; }
-  .table td { font-size: 1rem; }
-  .table td svg { width: 30px; height: 30px; }
+  .table td { font-size: 0.8125rem; }
+  .table td span { width: 6.5rem; margin: 0 0.25rem 1rem; }
+  .table td svg { width: 56px; height: 56px; }
 }
