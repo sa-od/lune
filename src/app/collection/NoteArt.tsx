@@ -160,12 +160,12 @@ export default function NoteArt({ note }: { note: string }) {
   return (
     <svg
       viewBox="0 0 48 48"
-      width="48"
-      height="48"
+      width="26"
+      height="26"
       fill={color}
-      fillOpacity="0.2"
+      fillOpacity="0.14"
       stroke={color}
-      strokeWidth="1.6"
+      strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"

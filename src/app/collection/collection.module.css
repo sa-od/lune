@@ -131,19 +131,18 @@
   text-align: center;
 }
 .table thead th {
-  padding-bottom: 0.75rem;
-  border-bottom: 2px solid var(--tone);
-  font-size: 0.9375rem;
+  padding-bottom: 0.625rem;
+  border-bottom: 1px solid var(--tone);
+  font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--tone);
 }
-.layer { padding-top: 1.75rem; font-size: 0.8125rem; font-weight: 400; color: var(--ink-soft); }
-.table td { padding: 0.6rem 0.25rem 0; vertical-align: top; font-size: 1rem; line-height: 1.7; }
-.table td span { display: block; }
-.table td span + span { margin-top: 1rem; }
-.table td svg { display: block; width: 40px; height: 40px; margin: 0 auto 0.25rem; }
+.layer { padding-top: 1.5rem; font-size: 0.6875rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft); }
+.table td { padding: 0.5rem 0.25rem 0; vertical-align: top; font-size: 0.9375rem; line-height: 1.4; }
+.table td span { display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.3rem 0; }
+.table td svg { flex: none; width: 26px; height: 26px; }
 
 /* ── What each one feels like ── */
 .atmosphere { position: relative; isolation: isolate; max-width: 720px; margin: 2rem auto 0; }
@@ -159,8 +158,8 @@
   pointer-events: none;
   mask-image: linear-gradient(transparent, #000 14%, #000 82%, transparent);
 }
-.smoke { left: 0; background: radial-gradient(closest-side, rgba(226, 152, 52, 0.2), transparent); }
-.breeze { right: 0; background: radial-gradient(closest-side, rgba(84, 160, 224, 0.2), transparent); }
+.smoke { left: 0; background: radial-gradient(closest-side, rgba(226, 152, 52, 0.13), transparent); }
+.breeze { right: 0; background: radial-gradient(closest-side, rgba(84, 160, 224, 0.13), transparent); }
 
 .smoke svg {
   position: absolute;
@@ -168,10 +167,10 @@
   width: 34%;
   height: 100%;
   fill: none;
-  stroke: rgba(112, 82, 62, 0.2);
-  stroke-width: 9;
+  stroke: rgba(112, 82, 62, 0.16);
+  stroke-width: 6;
   stroke-linecap: round;
-  filter: blur(6px);
+  filter: blur(5px);
   animation: drift 11s ease-in-out infinite alternate;
 }
 .smoke svg:nth-child(1) { left: 4%; }
@@ -188,10 +187,9 @@
   width: 100%;
   height: 3rem;
   fill: none;
-  stroke: rgba(61, 128, 190, 0.42);
-  stroke-width: 3.5;
+  stroke: rgba(61, 128, 190, 0.34);
+  stroke-width: 2.5;
   stroke-linecap: round;
-  filter: blur(1px);
   animation: gust 9s ease-in-out infinite;
 }
 .breeze svg:nth-child(1) { top: 10%; }
@@ -242,5 +240,6 @@
   .actions { flex-direction: row; justify-content: center; }
   .meadow .actions { max-width: none; }
   .smell { font-size: 1rem; }
-  .table td svg { width: 48px; height: 48px; }
+  .table td { font-size: 1rem; }
+  .table td svg { width: 30px; height: 30px; }
 }
