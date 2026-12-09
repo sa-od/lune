@@ -173,6 +173,11 @@
   filter: blur(5px);
   animation: drift 11s ease-in-out infinite alternate;
 }
+.smoke,
+.breeze { animation: glow 8s ease-in-out infinite alternate; }
+.breeze { animation-delay: -4s; }
+@keyframes glow { from { opacity: 0.55; } to { opacity: 1; } }
+
 .smoke svg:nth-child(1) { left: 4%; }
 .smoke svg:nth-child(2) { left: 30%; animation-duration: 15s; animation-delay: -7s; }
 .smoke svg:nth-child(3) { left: 55%; animation-duration: 13s; animation-delay: -3s; }
@@ -192,23 +197,49 @@
   stroke-linecap: round;
   animation: gust 9s ease-in-out infinite;
 }
-.breeze svg:nth-child(1) { top: 10%; }
-.breeze svg:nth-child(2) { top: 29%; animation-duration: 12s; animation-delay: -7s; }
-.breeze svg:nth-child(3) { top: 48%; animation-duration: 10s; animation-delay: -3s; }
-.breeze svg:nth-child(4) { top: 66%; animation-duration: 13s; animation-delay: -10s; }
-.breeze svg:nth-child(5) { top: 83%; animation-duration: 11s; animation-delay: -5s; }
+.breeze svg:nth-child(1) { top: 16%; }
+.breeze svg:nth-child(2) { top: 46%; animation-duration: 12s; animation-delay: -7s; }
+.breeze svg:nth-child(3) { top: 76%; animation-duration: 10s; animation-delay: -3s; }
 @keyframes gust {
-  0% { transform: translateX(-60%); opacity: 0; }
+  0% { transform: translate(-60%, 0); opacity: 0; }
+  25% { transform: translate(-30%, 6px); }
   50% { opacity: 1; }
-  100% { transform: translateX(60%); opacity: 0; }
+  75% { transform: translate(30%, -6px); }
+  100% { transform: translate(60%, 0); opacity: 0; }
 }
 
+/* Light glinting on the water, the way smoke lifts off the wood on the other side. */
+.breeze i {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(closest-side, #fff, rgba(147, 192, 234, 0.7) 45%, transparent);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  opacity: 0;
+  animation: glint 4.5s ease-in-out infinite;
+}
+.breeze i:nth-of-type(1) { top: 20%; left: 60%; }
+.breeze i:nth-of-type(2) { top: 40%; left: 24%; animation-delay: -1.6s; }
+.breeze i:nth-of-type(3) { top: 62%; left: 74%; animation-delay: -3s; }
+.breeze i:nth-of-type(4) { top: 82%; left: 40%; animation-delay: -0.8s; }
+@keyframes glint {
+  0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  50% { opacity: 0.9; transform: scale(1) rotate(45deg); }
+}
+
+.atmosphere:not([data-live="true"]) .breeze,
 .atmosphere:not([data-live="true"]) .breeze svg,
+.atmosphere:not([data-live="true"]) .breeze i,
+.atmosphere:not([data-live="true"]) .smoke,
 .atmosphere:not([data-live="true"]) .smoke svg { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
+  .smoke,
+  .breeze,
   .smoke svg,
-  .breeze svg { animation: none; }
+  .breeze svg,
+  .breeze i { animation: none; }
+  .breeze i { opacity: 0.7; }
 }
 
 .meadow {
