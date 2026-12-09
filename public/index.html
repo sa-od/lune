@@ -9,6 +9,7 @@
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="theme-color" content="#1b2230" />
+  <link rel="prefetch" href="/collection" as="document" />
 
   <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
   <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
@@ -157,7 +158,21 @@
     }
 
     a { cursor: pointer; text-decoration: none; }
-    button { font-family: inherit; }
+    button { font-family: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    button:active { transform: scale(0.97); }
+    button[aria-busy="true"] { cursor: progress; }
+
+    /* ── Spinner shown while the collection page opens ── */
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner {
+      display: inline-block; flex: none;
+      width: 14px; height: 14px;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 1.6s; } }
     img { display: block; }
   </style>
 </head>
@@ -255,7 +270,7 @@ function ScrollIndicator({ onClick }) {
 /* ══════════════════════════════════
    HOME PAGE
 ══════════════════════════════════ */
-function HomePage({ navigate }) {
+function HomePage({ navigate, busy }) {
   useSmoothScroll();
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -287,7 +302,8 @@ function HomePage({ navigate }) {
       {/* Mobile nav band */}
       <div className="mobile-band mobile-band-top">
         <span style={{ fontSize: '1rem', fontWeight: 500, letterSpacing: '0.25em', color: '#fff', textTransform: 'uppercase' }}>LUNE</span>
-        <button onClick={() => navigate('/products')} style={{
+        <button onClick={navigate} aria-busy={busy} style={{
+          display: 'inline-flex', alignItems: 'center', gap: '0.4rem',
           background: 'rgba(255,255,255,0.12)',
           border: '1px solid rgba(255,255,255,0.32)',
           borderRadius: '9999px',
@@ -295,7 +311,7 @@ function HomePage({ navigate }) {
           fontSize: '0.5625rem', letterSpacing: '0.16em', textTransform: 'uppercase',
           color: 'rgba(255,255,255,0.9)', cursor: 'pointer', fontFamily: 'inherit',
           backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)',
-        }}>Collection →</button>
+        }}>Collection {busy ? <span className="spinner" style={{ width: 10, height: 10 }} aria-hidden="true" /> : '→'}</button>
       </div>
       {/* mobile-band-bottom commented out */}
 
@@ -304,8 +320,8 @@ function HomePage({ navigate }) {
         <div className="vp1-tag" style={{ position: 'absolute', top: '2.25rem', right: '2.5rem', display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.45rem' }}>
           <span style={{ fontSize: '0.625rem', textTransform: 'uppercase', letterSpacing: '0.3em', color: 'rgba(255,255,255,0.38)' }}>Celestial Fragrances</span>
           <div style={{ width: '100%', height: '1px', background: 'rgba(255,255,255,0.18)' }} />
-          <button onClick={() => navigate('/products')} style={{ fontSize: '1rem', textTransform: 'uppercase', letterSpacing: '0.2em', color: 'rgba(255,255,255,0.65)', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit', padding: 0, transition: 'color 0.2s' }} onMouseEnter={e => e.currentTarget.style.color='rgba(255,255,255,1)'} onMouseLeave={e => e.currentTarget.style.color='rgba(255,255,255,0.65)'}>Jupitor</button>
-          <button onClick={() => navigate('/products')} style={{ fontSize: '1rem', textTransform: 'uppercase', letterSpacing: '0.2em', color: 'rgba(255,255,255,0.65)', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit', padding: 0, transition: 'color 0.2s' }} onMouseEnter={e => e.currentTarget.style.color='rgba(255,255,255,1)'} onMouseLeave={e => e.currentTarget.style.color='rgba(255,255,255,0.65)'}>Pluto</button>
+          <button onClick={navigate} style={{ fontSize: '1rem', textTransform: 'uppercase', letterSpacing: '0.2em', color: 'rgba(255,255,255,0.65)', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit', padding: 0, transition: 'color 0.2s' }} onMouseEnter={e => e.currentTarget.style.color='rgba(255,255,255,1)'} onMouseLeave={e => e.currentTarget.style.color='rgba(255,255,255,0.65)'}>Jupitor</button>
+          <button onClick={navigate} style={{ fontSize: '1rem', textTransform: 'uppercase', letterSpacing: '0.2em', color: 'rgba(255,255,255,0.65)', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit', padding: 0, transition: 'color 0.2s' }} onMouseEnter={e => e.currentTarget.style.color='rgba(255,255,255,1)'} onMouseLeave={e => e.currentTarget.style.color='rgba(255,255,255,0.65)'}>Pluto</button>
         </div>
       </section>
 
@@ -327,7 +343,8 @@ function HomePage({ navigate }) {
 
           {/* Primary CTA */}
           <button
-            onClick={() => navigate('/products')}
+            onClick={navigate}
+            aria-busy={busy}
             style={{
               display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.625rem',
               borderRadius: '9999px', padding: '0.9rem 2.25rem',
@@ -341,10 +358,12 @@ function HomePage({ navigate }) {
             onMouseEnter={e => { e.currentTarget.style.background='rgba(255,255,255,0.14)'; e.currentTarget.style.borderColor='rgba(255,255,255,0.35)'; }}
             onMouseLeave={e => { e.currentTarget.style.background='rgba(255,255,255,0.08)'; e.currentTarget.style.borderColor='rgba(255,255,255,0.18)'; }}
           >
-            View Collection
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
+            {busy ? 'Opening…' : 'View Collection'}
+            {busy
+              ? <span className="spinner" aria-hidden="true" />
+              : <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>}
           </button>
 
           <div style={{ height: '1px', background: 'rgba(255,255,255,0.08)', marginBottom: '1.5rem' }} />
@@ -375,7 +394,23 @@ function HomePage({ navigate }) {
 const OLD_HASHES = { '#products': '', '#jupitor': '#jupitor', '#pluto': '#pluto' };
 
 function App() {
-  const navigate = () => window.location.assign('/collection');
+  const [busy, setBusy] = useState(false);
+  const opening = useRef(false);
+
+  // Show the spinner first, then leave the page. Ignore taps while it is opening.
+  const navigate = () => {
+    if (opening.current) return;
+    opening.current = true;
+    setBusy(true);
+    requestAnimationFrame(() => setTimeout(() => window.location.assign('/collection'), 40));
+  };
+
+  // Coming back with the Back button restores this page from memory, so clear the spinner.
+  useEffect(() => {
+    const reset = (e) => { if (e.persisted) { opening.current = false; setBusy(false); } };
+    window.addEventListener('pageshow', reset);
+    return () => window.removeEventListener('pageshow', reset);
+  }, []);
 
   useEffect(() => {
     const forward = () => {
@@ -387,7 +422,7 @@ function App() {
     return () => window.removeEventListener('hashchange', forward);
   }, []);
 
-  return <HomePage navigate={navigate} />;
+  return <HomePage navigate={navigate} busy={busy} />;
 }
 
 ReactDOM.createRoot(document.getElementById('root')).render(<App />);
