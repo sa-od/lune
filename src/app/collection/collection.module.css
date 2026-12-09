@@ -159,7 +159,13 @@
   pointer-events: none;
   mask-image: linear-gradient(transparent, #000 14%, #000 82%, transparent);
 }
-.smoke { left: 0; background: radial-gradient(closest-side, rgba(226, 152, 52, 0.13), transparent); }
+.smoke {
+  left: 0;
+  mask-image: linear-gradient(transparent, #000 14%, #000 82%, transparent), linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+}
+.smoke { background: radial-gradient(closest-side, rgba(226, 152, 52, 0.13), transparent); }
 .breeze { right: 0; background: radial-gradient(closest-side, rgba(84, 160, 224, 0.13), transparent); }
 
 .smoke svg {
@@ -168,7 +174,7 @@
   width: 34%;
   height: 100%;
   fill: none;
-  stroke: rgba(112, 82, 62, 0.16);
+  stroke: rgba(112, 82, 62, 0.2);
   stroke-width: 6;
   stroke-linecap: round;
   filter: blur(5px);
@@ -179,9 +185,33 @@
 .breeze { animation-delay: -4s; }
 @keyframes glow { from { opacity: 0.55; } to { opacity: 1; } }
 
-.smoke svg:nth-child(1) { left: 4%; }
-.smoke svg:nth-child(2) { left: 30%; animation-duration: 15s; animation-delay: -7s; }
-.smoke svg:nth-child(3) { left: 55%; animation-duration: 13s; animation-delay: -3s; }
+.smoke svg:nth-child(1) { left: 2%; }
+.smoke svg:nth-child(2) { left: 24%; animation-duration: 15s; animation-delay: -7s; }
+.smoke svg:nth-child(3) { left: 46%; animation-duration: 13s; animation-delay: -3s; }
+.smoke svg:nth-child(4) { left: 66%; animation-duration: 17s; animation-delay: -10s; }
+
+/* Soft puffs of smoke that lift off the bottom, spread and thin out. */
+.smoke b {
+  position: absolute;
+  bottom: -12%;
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(122, 92, 70, 0.26), transparent);
+  filter: blur(10px);
+  opacity: 0;
+  animation: puff 13s ease-in infinite;
+}
+.smoke b:nth-of-type(1) { left: 4%; }
+.smoke b:nth-of-type(2) { left: 28%; animation-duration: 16s; animation-delay: -5s; }
+.smoke b:nth-of-type(3) { left: 52%; animation-duration: 14s; animation-delay: -9s; }
+.smoke b:nth-of-type(4) { left: 16%; animation-duration: 18s; animation-delay: -13s; }
+.smoke b:nth-of-type(5) { left: 40%; animation-duration: 15s; animation-delay: -2s; }
+@keyframes puff {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+  25% { opacity: 0.95; }
+  100% { opacity: 0; transform: translate(22%, -250%) scale(1.7); }
+}
 @keyframes drift {
   from { transform: translate(-14%, 5%) scaleX(0.8); opacity: 0.5; }
   to { transform: translate(14%, -5%) scaleX(1.25); opacity: 1; }
@@ -232,15 +262,18 @@
 .atmosphere:not([data-live="true"]) .breeze svg,
 .atmosphere:not([data-live="true"]) .breeze i,
 .atmosphere:not([data-live="true"]) .smoke,
-.atmosphere:not([data-live="true"]) .smoke svg { animation-play-state: paused; }
+.atmosphere:not([data-live="true"]) .smoke svg,
+.atmosphere:not([data-live="true"]) .smoke b { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
   .smoke,
   .breeze,
   .smoke svg,
   .breeze svg,
-  .breeze i { animation: none; }
+  .breeze i,
+  .smoke b { animation: none; }
   .breeze i { opacity: 0.7; }
+  .smoke b { opacity: 0.5; }
 }
 
 .meadow {

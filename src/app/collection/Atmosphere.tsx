@@ -20,10 +20,13 @@ export default function Atmosphere({ children }: { children: ReactNode }) {
   return (
     <div ref={ref} className={styles.atmosphere}>
       <div className={styles.smoke} aria-hidden="true">
-        {[0, 1, 2].map((i) => (
+        {[0, 1, 2, 3].map((i) => (
           <svg key={i} viewBox="0 0 60 300" preserveAspectRatio="none">
             <path d="M30 300C4 255 56 225 30 180S6 105 34 70 40 22 26 0" />
           </svg>
+        ))}
+        {[0, 1, 2, 3, 4].map((i) => (
+          <b key={i} />
         ))}
       </div>
       <div className={styles.breeze} aria-hidden="true">
