@@ -14,9 +14,9 @@ export const scents = [
     heart: ["Aromatic herbs", "Oakmoss"],
     base: ["Amber", "Cedarwood", "Smoked wood"],
     photos: [
-      { file: "sunset", label: "at sunset on cedar" },
-      { file: "spices", label: "with its spices, amber and moss" },
-      { file: "ember", label: "among embers and smoke" },
+      { file: "golden", label: "at golden hour on cedar" },
+      { file: "amber", label: "with its spices, amber and moss" },
+      { file: "smoke", label: "with a ribbon of smoke" },
     ],
   },
   {

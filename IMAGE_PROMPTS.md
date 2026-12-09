@@ -9,16 +9,18 @@ Six images, three per perfume. Attach that perfume's raw bottle photo to each pr
 
 Replace `{NAME}` with `JUPITOR` or `PLUTO`.
 
-## Jupitor: warm and strong
+## Jupitor: warm and strong, but soft
 
-**J1. Golden dusk** (leads on the page)
-> The bottle stands on a dark cedarwood slab against a dusk sky in deep amber, burnt orange and soft gold with a few warm clouds. Low sun from the left, golden rim light on the glass. Curls of cedar bark and a little moss lie in front of and against the base.
+Added to the shared block for Jupitor: "Keep the glass looking frosted white-cream, not tinted orange. Mood: soft, warm, calm and inviting, like late-afternoon honey light. Pale apricot, cream and soft gold tones. No flames, no fire, no embers, no glowing orange, no dark or black background, no heavy contrast."
+
+**J1. Golden hour** (leads on the page)
+> The bottle on a smooth pale cedarwood slab. Behind it a soft out-of-focus sky of pale apricot fading to cream with faint warm clouds and a low sun. Soft golden light from the left. Curls of cedar bark and a little green moss in front of the base.
 
 **J2. The notes**
-> The bottle on weathered dark wood, surrounded by green cardamom pods, pink peppercorns, pieces of honey-coloured amber resin, cedar shavings and a patch of deep green oakmoss. Background a soft-focus warm brown. Warm side light. Cardamom pods, a piece of amber and cedar shavings sit in front of the base, overlapping its bottom edge.
+> The bottle on a light weathered oak slab with green cardamom pods, pink peppercorns, honey-coloured amber resin, cedar shavings and soft green oakmoss. Warm cream and honey gradient background. Gentle warm window light.
 
 **J3. Smoke**
-> The bottle on charred wood with a few faint glowing embers. The base is sunk slightly into grey ash and small charred wood chips. Thin grey smoke curls up behind it, never across the label. Background deep chocolate brown fading to dark amber. One warm light from behind and one soft light on the label.
+> The bottle on a pale smoked-oak slab with light wood pieces and amber resin in front of the base. Creamy honey-beige background and one thin, pale ribbon of incense smoke beside the bottle. No flames, embers, ash or charred wood.
 
 ## Pluto: fresh and clean
 
